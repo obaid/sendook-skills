@@ -1,6 +1,8 @@
 ---
 name: sendook-openclaw
 description: Read and send emails from an existing Sendook inbox. Use when an AI agent needs to check for new emails, read messages, reply to conversations, or send new emails from a pre-configured inbox. Limited to message operations only — no inbox creation, domain management, or webhook configuration.
+homepage: https://github.com/obaid/sendook-skills
+metadata: { "openclaw": { "requires": { "env": ["SENDOOK_API_KEY", "SENDOOK_INBOX_ID"] }, "primaryEnv": "SENDOOK_API_KEY", "homepage": "https://github.com/obaid/sendook-skills" } }
 ---
 
 # Sendook Email SDK (Restricted)
@@ -28,6 +30,8 @@ Set these in your OpenClaw workspace or shell environment:
 
 ## Setup
 
+Install the SDK ([npm](https://www.npmjs.com/package/@sendook/node) | [source](https://github.com/getrupt/sendook)):
+
 ```bash
 npm install @sendook/node
 ```
@@ -39,7 +43,7 @@ const client = new Sendook(process.env.SENDOOK_API_KEY);
 const INBOX_ID = process.env.SENDOOK_INBOX_ID;
 ```
 
-The `SENDOOK_INBOX_ID` environment variable must be set to the ID of the inbox you have access to.
+Both environment variables are required. Use a least-privileged API key scoped to the target inbox only.
 
 ## Reading Emails
 
@@ -141,8 +145,14 @@ curl -X POST https://api.sendook.com/v1/inboxes/$SENDOOK_INBOX_ID/messages/send 
 
 ### Send with Attachments
 
+> **Important**: Always confirm with the user before reading any local file to attach. Only attach files the user has explicitly requested. Never read files outside the current working directory or project scope (e.g., no `~/.ssh`, `~/.env`, `/etc`, or credential files).
+
 ```typescript
 import { readFileSync } from "fs";
+import { resolve } from "path";
+
+// Only attach files explicitly provided by the user
+const filePath = resolve("./reports/report.pdf");
 
 await client.inbox.message.send({
   inboxId: INBOX_ID,
@@ -151,7 +161,7 @@ await client.inbox.message.send({
   text: "Please find the report attached.",
   attachments: [
     {
-      content: readFileSync("report.pdf").toString("base64"),
+      content: readFileSync(filePath).toString("base64"),
       name: "report.pdf",
       contentType: "application/pdf",
     },

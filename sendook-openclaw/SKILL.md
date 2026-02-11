@@ -9,6 +9,23 @@ Read and send emails from an existing Sendook inbox.
 
 > **Scope Limitations**: This skill can ONLY read and send emails from a pre-configured inbox. You CANNOT create or delete inboxes, manage domains, manage webhooks, or manage API keys. Do not attempt these operations — they are not available.
 
+## Installation
+
+Install the skill into your OpenClaw workspace:
+
+```bash
+clawhub install sendook-openclaw
+```
+
+This adds the skill to your workspace's `skills/` directory. OpenClaw will automatically pick it up on the next session start.
+
+### Environment Variables
+
+Set these in your OpenClaw workspace or shell environment:
+
+- `SENDOOK_API_KEY` — Your Sendook API key
+- `SENDOOK_INBOX_ID` — The inbox ID this agent is allowed to use
+
 ## Setup
 
 ```bash

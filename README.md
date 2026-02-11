@@ -27,16 +27,18 @@ sendook-skill/
 
 ## Installation
 
-### Full skill
+### OpenClaw (via ClawHub)
 
 ```bash
-claude skill add --path /path/to/sendook-skill/sendook
+clawhub install sendook-openclaw
 ```
 
-### Restricted skill (OpenClaw)
+### Claude Code (from source)
 
 ```bash
-claude skill add --path /path/to/sendook-skill/sendook-openclaw
+git clone https://github.com/obaid/sendook-skills.git
+claude skill add --path ./sendook-skills/sendook           # Full skill
+claude skill add --path ./sendook-skills/sendook-openclaw   # Restricted skill
 ```
 
 ## Links
